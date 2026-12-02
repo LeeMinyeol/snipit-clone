@@ -1,0 +1,12 @@
+---
+import { SITE } from '../config';
+import Icon from './Icon.astro';
+---
+
+<a
+  href={SITE.contactHref}
+  class="fixed right-5 bottom-5 z-40 grid size-14 place-items-center rounded-full bg-brand text-white shadow-[0_12px_30px_-8px_rgba(51,79,255,0.6)] transition-transform hover:scale-105 md:right-8 md:bottom-8"
+  aria-label="채팅 상담"
+>
+  <Icon name="MessageCircleMore" class="size-6" />
+</a>

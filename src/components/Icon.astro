@@ -1,0 +1,15 @@
+---
+import * as icons from 'lucide-static';
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+  strokeWidth?: number;
+}
+const { name, class: cls = 'size-5', strokeWidth = 2 } = Astro.props;
+const svg = String(icons[name] ?? '')
+  .replace(/stroke-width="[^"]*"/, `stroke-width="${strokeWidth}"`)
+  .replace('<svg', '<svg aria-hidden="true" focusable="false"');
+---
+
+<span class:list={['icon inline-block shrink-0', cls]} set:html={svg} />

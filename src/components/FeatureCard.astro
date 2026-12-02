@@ -1,0 +1,19 @@
+---
+interface Props {
+  title: string;
+  desc: string;
+  class?: string;
+  delay?: number;
+}
+const { title, desc, class: cls = '', delay = 0 } = Astro.props;
+---
+
+<li class:list={['card flex flex-col overflow-hidden', cls]} data-reveal style={`transition-delay:${delay}ms`}>
+  <div class="px-6 pt-7 md:px-8 md:pt-8">
+    <h3 class="text-[19px] font-bold md:text-[21px]">{title}</h3>
+    <p class="mt-2 text-[15px] leading-relaxed text-ink-2" set:html={desc} />
+  </div>
+  <div class="relative mt-6 flex flex-1 items-end overflow-hidden bg-canvas px-6 pt-6 md:px-8">
+    <slot />
+  </div>
+</li>

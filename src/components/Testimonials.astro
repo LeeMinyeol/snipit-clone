@@ -1,0 +1,42 @@
+---
+import { SITE } from '../config';
+import SectionHead from './SectionHead.astro';
+
+// TODO: 예시 후기입니다. 실제 고객 후기로 바꾸세요 (가짜 후기를 실제처럼 게시하면 안 됩니다).
+const reviews = [
+  { title: '캠페인 시작할 때 제일 먼저 여는 툴', body: '플랫폼마다 따로 찾던 걸 한 번에 보니까 레퍼런스 정리 시간이 절반으로 줄었어요.', role: '뷰티 브랜드 콘텐츠 마케터', tag: '통합 검색' },
+  { title: '내려간 경쟁사 광고까지 볼 수 있어요', body: '경쟁사가 어떤 소재를 얼마나 오래 돌렸는지 보이니까 기획 회의가 훨씬 구체적이 됐어요.', role: '대행사 퍼포먼스 마케터', tag: '브랜드 아카이브' },
+  { title: '머릿속 이미지를 그대로 검색', body: '키워드가 떠오르지 않아도 장면을 설명하면 비슷한 광고가 나와서 막막할 때 도움이 돼요.', role: '스타트업 그로스 마케터', tag: 'AI 검색' },
+  { title: '영상 대사로 찾는 게 신세계', body: '영상 속 대사로 검색하고 스크립트를 바로 볼 수 있어서 숏폼 기획이 빨라졌어요.', role: '브랜드 영상 PD', tag: '장면·대사 검색' },
+  { title: '팀 보드로 의견 맞추기가 쉬워요', body: '같은 레퍼런스를 보면서 코멘트를 남기니 크리에이티브 방향을 빨리 정할 수 있어요.', role: '인하우스 마케팅 팀장', tag: '레퍼런스 보드' },
+  { title: '캡처 대신 원본 저장', body: '이미지와 영상 원본을 바로 받을 수 있어서 소재 기획서 만들기가 편해졌어요.', role: '프리랜서 콘텐츠 마케터', tag: '원본 저장' },
+];
+const rows = [reviews.slice(0, 3), reviews.slice(3)];
+---
+
+<section class="overflow-hidden bg-canvas py-24 md:py-36">
+  <div class="mx-auto max-w-[1200px] px-5 md:px-6">
+    <SectionHead title={`${SITE.name} 사용자들의<br/>이야기를 들어보세요`} />
+  </div>
+
+  <div class="mt-14 space-y-5 md:mt-20">
+    {
+      rows.map((row, r) => (
+        <div class="marquee marquee-mask overflow-hidden">
+          <ul class:list={['marquee-track gap-5 pr-5', r === 1 && 'reverse']} style="--marquee-duration:60s">
+            {[...row, ...row, ...row, ...row].map((v, i) => (
+              <li class="card w-[320px] shrink-0 p-6 md:w-[380px] md:p-7" aria-hidden={i >= row.length ? 'true' : undefined}>
+                <p class="text-[17px] font-bold">{v.title}</p>
+                <p class="mt-3 text-[15px] leading-relaxed text-ink-2">{v.body}</p>
+                <div class="mt-5 flex items-center justify-between gap-3">
+                  <span class="text-[13px] text-ink-3">{v.role}</span>
+                  <span class="shrink-0 rounded-full bg-brand-soft px-2.5 py-1 text-[12px] font-medium text-brand">{v.tag}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>

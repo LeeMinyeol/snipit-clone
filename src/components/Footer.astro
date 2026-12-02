@@ -1,0 +1,60 @@
+---
+import { FOOTER, SITE } from '../config';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+
+const socials = [
+  { icon: 'Camera', label: `${SITE.name} 인스타그램`, href: '#' },
+  { icon: 'AtSign', label: `${SITE.name} Threads`, href: '#' },
+  { icon: 'SquarePlay', label: `${SITE.name} 유튜브`, href: '#' },
+  { icon: 'MessageCircle', label: '카카오톡 오픈채팅', href: '#' },
+] as const;
+---
+
+<footer class="border-t border-line bg-white">
+  <div class="mx-auto max-w-[1200px] px-5 py-14 md:px-6 md:py-20">
+    <div class="grid gap-10 lg:grid-cols-[1fr_2fr]">
+      <div>
+        <Logo />
+        <p class="mt-4 max-w-[280px] text-[14px] leading-relaxed text-ink-3">{SITE.description}</p>
+      </div>
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+        {
+          FOOTER.columns.map((col) => (
+            <div>
+              <p class="text-[14px] font-bold">{col.title}</p>
+              <ul class="mt-4 space-y-2.5">
+                {col.links.map((l) => (
+                  <li>
+                    <a href="#" class="text-[14px] text-ink-3 hover:text-ink">{l}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="mt-14 flex flex-col gap-6 border-t border-line pt-8 md:flex-row md:items-end md:justify-between">
+      <div class="space-y-1.5 text-[12px] leading-relaxed text-ink-3">
+        <p class="mb-3 flex gap-4 text-[13px] font-semibold text-ink-2">
+          {FOOTER.legal.map((l) => <a href="#" class="hover:text-ink">{l}</a>)}
+        </p>
+        {FOOTER.company.map((c) => <p>{c}</p>)}
+        <p class="pt-2">{FOOTER.copyright}</p>
+      </div>
+      <ul class="flex gap-2">
+        {
+          socials.map((s) => (
+            <li>
+              <a href={s.href} aria-label={s.label} class="grid size-10 place-items-center rounded-full bg-canvas text-ink-2 hover:bg-brand-soft hover:text-brand">
+                <Icon name={s.icon} class="size-[18px]" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</footer>

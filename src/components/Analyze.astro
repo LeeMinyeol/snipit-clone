@@ -1,0 +1,108 @@
+---
+import { DEMO_CARDS } from '../data/demo';
+import FeatureCard from './FeatureCard.astro';
+import Icon from './Icon.astro';
+import PlatformBadge from './PlatformBadge.astro';
+import SectionHead from './SectionHead.astro';
+
+// 목업용 가상 수치
+const weeks = ['9월 1주', '2주', '3주', '4주', '10월 1주', '2주', '3주', '4주'];
+const series = [
+  { name: 'Meta', color: '#334fff', values: [12, 18, 15, 22, 26, 20, 30, 34] },
+  { name: 'Instagram', color: '#8fa0ff', values: [6, 8, 10, 9, 12, 14, 12, 16] },
+  { name: 'YouTube', color: '#cfd7ff', values: [2, 3, 2, 5, 4, 6, 7, 6] },
+];
+const max = Math.max(...weeks.map((_, i) => series.reduce((s, x) => s + x.values[i], 0)));
+const timeline = [
+  { name: '여름 시즌 캠페인', start: 0, len: 45, color: '#334fff' },
+  { name: '신제품 런칭', start: 25, len: 50, color: '#8fa0ff' },
+  { name: '리뷰 이벤트', start: 55, len: 35, color: '#b9c4ff' },
+];
+---
+
+<section id="analyze" class="scroll-mt-24 bg-canvas py-24 md:py-36">
+  <div class="mx-auto max-w-[1200px] px-5 md:px-6">
+    <SectionHead
+      eyebrow="02 · ANALYZE"
+      title="광고 한 장을 넘어,<br/>브랜드의 전략을 읽어요"
+      lead="관심 브랜드를 추가하면 광고와 콘텐츠를 매일 자동으로 모으고,<br class='hidden md:block'/> 채널과 소재 전략을 데이터로 분석해 드려요."
+    />
+
+    <ul class="mt-14 grid gap-5 md:mt-20 md:grid-cols-2">
+      <FeatureCard title="매일 아카이빙, 종료된 광고까지" desc="브랜드를 한 번 추가하면 광고와 콘텐츠를 매일 모아요.<br/>내려간 경쟁사 광고도 다시 볼 수 있어요.">
+        <div class="w-full rounded-t-xl border border-b-0 border-line bg-white p-4">
+          <div class="mb-3 flex gap-1.5 text-[12px]">
+            <span class="rounded-full bg-ink px-3 py-1 font-medium text-white">전체</span>
+            <span class="rounded-full border border-line px-3 py-1 text-ink-2">게재 중</span>
+            <span class="rounded-full border border-line px-3 py-1 text-ink-2">게재 종료</span>
+          </div>
+          <ul class="divide-y divide-line">
+            {DEMO_CARDS.slice(0, 4).map((c, i) => (
+              <li class="flex items-center gap-3 py-2.5">
+                <span class="size-11 shrink-0 rounded-lg" style={`background:linear-gradient(160deg,${c.tone[0]},${c.tone[1]})`} />
+                <span class="min-w-0 flex-1">
+                  <span class="block truncate text-[13px] font-semibold">{c.caption}</span>
+                  <span class="text-[11px] text-ink-3">{c.date} 시작</span>
+                </span>
+                {i % 2 ? (
+                  <span class="rounded-md bg-[#f1f3f6] px-2 py-1 text-[11px] font-semibold text-ink-3">게재 종료</span>
+                ) : (
+                  <span class="flex items-center gap-1 rounded-md bg-[#e8f8ee] px-2 py-1 text-[11px] font-semibold text-[#17984a]"><span class="size-1.5 rounded-full bg-current" />게재 중</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </FeatureCard>
+
+      <FeatureCard title="광고 전략 대시보드" desc="위닝 광고, 광고 유형, 상품, 협찬 콘텐츠까지<br/>경쟁사의 채널별 소재 운영을 한눈에 봐요." delay={100}>
+        <div class="w-full rounded-t-xl border border-b-0 border-line bg-white p-4" aria-hidden="true">
+          <div class="flex items-center justify-between">
+            <p class="text-[13px] font-semibold">채널별 신규 광고 수</p>
+            <div class="flex gap-3 text-[11px] text-ink-3">
+              {series.map((s) => <span class="flex items-center gap-1"><span class="size-2 rounded-sm" style={`background:${s.color}`} />{s.name}</span>)}
+            </div>
+          </div>
+          <div class="mt-4 flex h-[150px] items-end gap-2 border-b border-line">
+            {weeks.map((w, i) => (
+              <div class="flex flex-1 flex-col-reverse gap-[2px]" title={w}>
+                {series.map((s) => <span class="rounded-[3px]" style={`height:${(s.values[i] / max) * 140}px;background:${s.color}`} />)}
+              </div>
+            ))}
+          </div>
+          <div class="mt-1.5 flex gap-2 text-[10px] text-ink-3">
+            {weeks.map((w) => <span class="flex-1 truncate text-center">{w}</span>)}
+          </div>
+        </div>
+      </FeatureCard>
+
+      <FeatureCard title="브랜드별 광고 게재 타임라인" desc="어떤 캠페인을 언제, 얼마나 오래 돌렸는지<br/>흐름으로 확인해요." delay={0}>
+        <div class="w-full space-y-3 rounded-t-xl border border-b-0 border-line bg-white p-4 pb-5">
+          {timeline.map((t) => (
+            <div class="grid grid-cols-[96px_1fr] items-center gap-3 text-[12px]">
+              <span class="truncate text-ink-2">{t.name}</span>
+              <span class="relative h-6 rounded-md bg-canvas">
+                <span class="absolute inset-y-0 rounded-md" style={`left:${t.start}%;width:${t.len}%;background:${t.color}`} />
+              </span>
+            </div>
+          ))}
+          <div class="grid grid-cols-[96px_1fr] gap-3 text-[10px] text-ink-3">
+            <span />
+            <span class="flex justify-between"><span>8월</span><span>9월</span><span>10월</span><span>11월</span></span>
+          </div>
+        </div>
+      </FeatureCard>
+
+      <FeatureCard title="매일 아침 브랜드 브리핑" desc="새로 시작된 광고와 눈에 띄는 변화를<br/>매일 정리해서 알려드려요." delay={100}>
+        <div class="w-full rounded-t-xl border border-b-0 border-line bg-white p-4">
+          <p class="flex items-center gap-1.5 text-[13px] font-semibold"><Icon name="Bell" class="size-4 text-brand" />오늘의 브리핑</p>
+          <ul class="mt-3 space-y-2 text-[13px]">
+            <li class="flex items-center gap-2 rounded-lg bg-canvas px-3 py-2.5"><PlatformBadge platform="Meta 광고" /><span class="truncate">아쿠아베일 · 새 광고 <b class="text-brand">4개</b> 시작</span></li>
+            <li class="flex items-center gap-2 rounded-lg bg-canvas px-3 py-2.5"><PlatformBadge platform="Instagram" /><span class="truncate">모이스트랩 · 협찬 콘텐츠 <b class="text-brand">2개</b></span></li>
+            <li class="flex items-center gap-2 rounded-lg bg-canvas px-3 py-2.5"><PlatformBadge platform="TikTok" /><span class="truncate">선데이스킨 · 광고 <b>30일째</b> 게재 중</span></li>
+          </ul>
+        </div>
+      </FeatureCard>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,87 @@
+---
+import { DEMO_CARDS, PLATFORMS } from '../data/demo';
+import FeatureCard from './FeatureCard.astro';
+import Icon from './Icon.astro';
+import PlatformBadge from './PlatformBadge.astro';
+import RefCard from './RefCard.astro';
+import SectionHead from './SectionHead.astro';
+
+const filters = [
+  { title: '플랫폼', items: ['전체', ...PLATFORMS] },
+  { title: '미디어 유형', items: ['이미지', '영상', '캐러셀'] },
+  { title: '게재 상태', items: ['게재 중', '게재 종료'] },
+];
+---
+
+<section id="discover" class="scroll-mt-24 py-24 md:py-36">
+  <div class="mx-auto max-w-[1200px] px-5 md:px-6">
+    <SectionHead
+      eyebrow="01 · DISCOVER"
+      title="흩어진 광고 레퍼런스,<br/>한 번의 검색으로"
+      lead="찾고 싶은 장면을 평소 말투로 설명해 보세요.<br class='hidden md:block'/> 수많은 광고와 콘텐츠 중에서 가장 가까운 결과를 찾아드려요."
+    />
+
+    <!-- 메인 검색 화면 -->
+    <div class="card mt-14 overflow-hidden shadow-[0_30px_70px_-40px_rgba(40,60,160,0.4)] md:mt-20" data-reveal aria-hidden="true">
+      <div class="flex items-center gap-3 border-b border-line p-4 md:px-6">
+        <Icon name="Search" class="size-5 text-brand" />
+        <span class="flex-1 text-[15px] md:text-[17px]">여름 휴가 느낌의 시원한 음료 광고, 밝은 색감</span>
+        <span class="hidden rounded-lg bg-brand px-4 py-2 text-[13px] font-semibold text-white sm:block">검색</span>
+      </div>
+      <div class="flex">
+        <aside class="hidden w-[220px] shrink-0 space-y-6 border-r border-line p-5 md:block">
+          {
+            filters.map((f) => (
+              <div>
+                <p class="text-[13px] font-semibold">{f.title}</p>
+                <ul class="mt-2.5 space-y-2">
+                  {f.items.map((it, i) => (
+                    <li class="flex items-center gap-2 text-[13px] text-ink-2">
+                      <span class:list={['grid size-4 place-items-center rounded border', i === 0 ? 'border-brand bg-brand text-white' : 'border-[#cfd5de]']}>
+                        {i === 0 && <Icon name="Check" class="size-3" strokeWidth={3} />}
+                      </span>
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </aside>
+        <div class="grid flex-1 grid-cols-2 gap-3 bg-[#fafbfd] p-4 sm:grid-cols-3 lg:grid-cols-4 md:p-5">
+          {DEMO_CARDS.slice(0, 8).map((c, i) => <div class:list={[i >= 6 && 'hidden lg:block', i >= 4 && i < 6 && 'hidden sm:block']}><RefCard card={{ ...c, ratio: 'square' }} compact /></div>)}
+        </div>
+      </div>
+    </div>
+
+    <ul class="mt-6 grid gap-5 md:grid-cols-3">
+      <FeatureCard title="비슷한 소재 더 보기" desc="마음에 드는 광고와 닮은 레퍼런스를<br/>끝없이 이어서 탐색해요.">
+        <div class="grid w-full grid-cols-3 gap-2 pb-6">
+          {DEMO_CARDS.slice(0, 6).map((c, i) => (
+            <div class:list={['aspect-square rounded-lg', i === 0 && 'ring-2 ring-brand ring-offset-2 ring-offset-canvas']} style={`background:linear-gradient(160deg,${c.tone[0]},${c.tone[1]})`} />
+          ))}
+        </div>
+      </FeatureCard>
+
+      <FeatureCard title="미디어의 모든 부분으로 검색" desc="썸네일, 카피, 영상 장면,<br/>음성과 대사까지 검색할 수 있어요." delay={100}>
+        <div class="w-full space-y-2.5 pb-6">
+          <div class="flex flex-wrap gap-1.5">
+            {['썸네일', '카피', '영상 장면', '음성·대사'].map((t, i) => (
+              <span class:list={['rounded-full px-3 py-1 text-[12px] font-medium', i === 3 ? 'bg-brand text-white' : 'border border-line bg-white text-ink-2']}>{t}</span>
+            ))}
+          </div>
+          <div class="rounded-xl border border-line bg-white p-3.5 text-[13px] leading-relaxed text-ink-2">
+            <p class="mb-1 flex items-center gap-1.5 text-[11px] font-semibold text-ink-3"><Icon name="AudioLines" class="size-3.5" />00:04 – 00:09</p>
+            “한 모금 마시면 <mark class="rounded bg-brand-soft px-0.5 text-brand">여름이 시작돼요</mark>, 지금 바로 만나보세요”
+          </div>
+        </div>
+      </FeatureCard>
+
+      <FeatureCard title="모든 플랫폼을 한 번에" desc="검색 한 번으로<br/>모든 플랫폼의 결과를 모아 봐요." delay={200}>
+        <div class="relative flex w-full flex-wrap justify-center gap-2 pb-8">
+          {['전체', ...PLATFORMS].map((p) => <PlatformBadge platform={p} class="px-3 py-2 text-[13px]" />)}
+        </div>
+      </FeatureCard>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,109 @@
+---
+import { DEMO_CARDS } from '../data/demo';
+import FeatureCard from './FeatureCard.astro';
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const tabs = ['전체', 'Meta', 'Instagram', 'Google', 'YouTube', 'TikTok'];
+const folders = [
+  { name: '여름 캠페인 레퍼런스', count: 48, active: true },
+  { name: '경쟁사 신제품', count: 21 },
+  { name: '숏폼 아이디어', count: 35 },
+  { name: '프로모션 배너', count: 12 },
+];
+---
+
+<section id="build" class="scroll-mt-24 py-24 md:py-36">
+  <div class="mx-auto max-w-[1200px] px-5 md:px-6">
+    <SectionHead
+      eyebrow="03 · BUILD"
+      title="찾은 레퍼런스로<br/>다음 소재를 시작해요"
+      lead="마음에 드는 광고는 바로 보드에 저장하고,<br class='hidden md:block'/> 팀과 함께 정리해 바로 쓸 수 있는 자산으로 만드세요."
+    />
+
+    <!-- 보드 화면 -->
+    <div class="card mt-14 overflow-hidden shadow-[0_30px_70px_-40px_rgba(40,60,160,0.4)] md:mt-20" data-reveal aria-hidden="true">
+      <div class="flex">
+        <aside class="hidden w-[240px] shrink-0 border-r border-line p-4 md:block">
+          <p class="mb-3 flex items-center justify-between text-[13px] font-semibold">내 보드 <Icon name="Plus" class="size-4 text-ink-3" /></p>
+          <ul class="space-y-1">
+            {folders.map((f) => (
+              <li class:list={['flex items-center gap-2 rounded-lg px-3 py-2.5 text-[13px]', f.active ? 'bg-brand-soft font-semibold text-brand' : 'text-ink-2']}>
+                <Icon name="Folder" class="size-4" />
+                <span class="flex-1 truncate">{f.name}</span>
+                <span class="text-[11px] opacity-70">{f.count}</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+        <div class="min-w-0 flex-1 bg-[#fafbfd] p-4 md:p-5">
+          <div class="flex items-center justify-between gap-3">
+            <p class="text-[16px] font-bold">여름 캠페인 레퍼런스</p>
+            <div class="flex -space-x-2">
+              {['#334fff', '#f59e0b', '#10b981'].map((c) => <span class="size-7 rounded-full border-2 border-white" style={`background:${c}`} />)}
+            </div>
+          </div>
+          <div class="mt-3 flex gap-1.5 overflow-hidden">
+            {tabs.map((t, i) => <span class:list={['shrink-0 rounded-full px-3 py-1 text-[12px]', i === 0 ? 'bg-ink text-white' : 'border border-line bg-white text-ink-2']}>{t}</span>)}
+          </div>
+          <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
+            {DEMO_CARDS.slice(0, 5).map((c, i) => (
+              <div class:list={['overflow-hidden rounded-xl border border-line bg-white', i >= 4 && 'hidden lg:block', i >= 2 && i < 4 && 'hidden sm:block']}>
+                <div class="aspect-[4/5]" style={`background:linear-gradient(160deg,${c.tone[0]},${c.tone[1]})`} />
+                <div class="p-2.5">
+                  <p class="truncate text-[12px] font-semibold">{c.caption}</p>
+                  <p class="mt-1 flex items-center gap-1 text-[11px] text-ink-3"><Icon name="MessageSquare" class="size-3" />메모 {i + 1}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <ul class="mt-6 grid gap-5 md:grid-cols-3">
+      <FeatureCard title="검색하면서 바로 저장" desc="마음에 드는 레퍼런스를 발견하면<br/>보드를 만들고 바로 저장해요.">
+        <div class="relative mx-auto w-[230px] pb-6">
+          <div class="rounded-xl border border-line bg-white p-3 shadow-[0_16px_40px_-16px_rgba(30,40,90,0.3)]">
+            <p class="text-[12px] font-semibold">보드에 저장</p>
+            {folders.slice(0, 3).map((f, i) => (
+              <p class="mt-2 flex items-center gap-2 text-[12px] text-ink-2">
+                <span class:list={['grid size-4 place-items-center rounded border', i === 0 ? 'border-brand bg-brand text-white' : 'border-[#cfd5de]']}>{i === 0 && <Icon name="Check" class="size-3" strokeWidth={3} />}</span>
+                {f.name}
+              </p>
+            ))}
+            <span class="mt-3 block rounded-lg bg-brand py-1.5 text-center text-[12px] font-semibold text-white">저장하기</span>
+          </div>
+        </div>
+      </FeatureCard>
+
+      <FeatureCard title="외부 레퍼런스도 한곳에" desc="크롬 확장 프로그램, 링크 붙여넣기,<br/>스프레드시트로도 저장할 수 있어요." delay={100}>
+        <div class="grid w-full grid-cols-3 gap-3 pb-7">
+          {[['Puzzle', '확장 프로그램'], ['Link', '링크'], ['Sheet', '스프레드시트']].map(([icon, label]) => (
+            <div class="flex flex-col items-center gap-2 rounded-xl border border-line bg-white py-4 text-[12px] text-ink-2">
+              <Icon name={icon as 'Puzzle'} class="size-6 text-brand" strokeWidth={1.75} />
+              {label}
+            </div>
+          ))}
+        </div>
+      </FeatureCard>
+
+      <FeatureCard title="팀과 쉽게 공유" desc="팀원을 태그하고 함께 보면서<br/>같은 레퍼런스에 의견을 나눠요." delay={200}>
+        <div class="w-full space-y-2 pb-6">
+          <div class="flex items-start gap-2">
+            <span class="size-7 shrink-0 rounded-full bg-[#f59e0b]" />
+            <p class="rounded-xl rounded-tl-sm border border-line bg-white px-3 py-2 text-[12px]"><b class="text-brand">@지수</b> 이 톤으로 썸네일 가볼까요?</p>
+          </div>
+          <div class="flex items-start justify-end gap-2">
+            <p class="rounded-xl rounded-tr-sm bg-brand px-3 py-2 text-[12px] text-white">좋아요! 보드에 추가했어요 👍</p>
+            <span class="size-7 shrink-0 rounded-full bg-[#10b981]" />
+          </div>
+          <div class="flex items-center justify-between rounded-xl border border-line bg-white px-3 py-2 text-[12px]">
+            <span class="flex items-center gap-1.5"><Icon name="Link2" class="size-3.5 text-ink-3" />링크가 있는 모든 사람</span>
+            <span class="font-semibold text-brand">보기 가능</span>
+          </div>
+        </div>
+      </FeatureCard>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,74 @@
+---
+import Icon from './Icon.astro';
+import SectionHead from './SectionHead.astro';
+
+const problems = [
+  {
+    title: '플랫폼마다 따로 검색하느라<br/>하루가 다 가요',
+    icons: ['Camera', 'SquarePlay', 'Megaphone', 'Search'],
+    kind: 'tabs',
+  },
+  {
+    title: '경쟁사 광고는 내려가면<br/>다시 볼 방법이 없어요',
+    icons: ['EyeOff'],
+    kind: 'gone',
+  },
+  {
+    title: '캡처해 둔 레퍼런스는<br/>폴더 속에서 잊혀져요',
+    icons: ['FolderOpen'],
+    kind: 'folder',
+  },
+] as const;
+---
+
+<section class="py-24 md:py-36">
+  <div class="mx-auto max-w-[1200px] px-5 md:px-6">
+    <SectionHead
+      eyebrow="레퍼런스, 아직 손으로 찾고 계신가요?"
+      title="좋은 레퍼런스 찾기,<br/>생각보다 오래 걸려요"
+      lead="매일 쏟아지는 광고와 콘텐츠 속에서 필요한 한 장을 찾는 일은<br class='hidden md:block'/> 그 자체로 하나의 업무가 되었어요."
+    />
+
+    <ul class="mt-14 grid gap-5 md:mt-20 md:grid-cols-3">
+      {
+        problems.map((p, i) => (
+          <li class="card overflow-hidden" data-reveal style={`transition-delay:${i * 100}ms`}>
+            <div class="relative grid h-[220px] place-items-center overflow-hidden bg-canvas">
+              {p.kind === 'tabs' && (
+                <div class="w-[78%] space-y-2">
+                  {['인스타그램 검색', '광고 라이브러리', '유튜브 검색', '틱톡 검색'].map((t, j) => (
+                    <div class="flex items-center gap-2 rounded-lg border border-line bg-white px-3 py-2 text-[13px] text-ink-2 shadow-sm" style={`margin-left:${j * 14}px`}>
+                      <Icon name={p.icons[j]} class="size-4 text-ink-3" />
+                      {t}
+                      <span class="ml-auto h-1.5 w-10 rounded bg-line" />
+                    </div>
+                  ))}
+                </div>
+              )}
+              {p.kind === 'gone' && (
+                <div class="grid grid-cols-3 gap-2.5">
+                  {Array.from({ length: 6 }).map((_, j) => (
+                    <div class:list={['grid h-[78px] w-[64px] place-items-center rounded-lg border border-line', j % 2 ? 'bg-white' : 'bg-white/40 border-dashed']}>
+                      {j % 2 ? <span class="h-8 w-8 rounded-md bg-gradient-to-br from-[#dfe6ff] to-[#b9c6ff]" /> : <Icon name="EyeOff" class="size-5 text-ink-3/60" />}
+                    </div>
+                  ))}
+                </div>
+              )}
+              {p.kind === 'folder' && (
+                <div class="relative mt-10">
+                  {[0, 1, 2].map((j) => (
+                    <div class="absolute h-[96px] w-[76px] rounded-lg border border-line bg-white shadow-sm" style={`left:${-58 + j * 34}px;top:${-40 + j * 6}px;transform:rotate(${-10 + j * 10}deg)`}>
+                      <span class="m-2 block h-12 rounded bg-gradient-to-br from-[#f3e6dc] to-[#e2c9b6]" />
+                    </div>
+                  ))}
+                  <Icon name="FolderOpen" class="relative size-[88px] text-[#c7cfdc]" strokeWidth={1.2} />
+                </div>
+              )}
+            </div>
+            <h3 class="px-6 py-6 text-[19px] leading-snug font-bold md:text-[20px]" set:html={p.title} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

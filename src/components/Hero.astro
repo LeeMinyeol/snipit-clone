@@ -1,0 +1,22 @@
+---
+import { SITE } from '../config';
+import AppMockup from './AppMockup.astro';
+---
+
+<section class="relative overflow-hidden pt-14 md:pt-24">
+  <div class="pointer-events-none absolute inset-x-0 top-[38%] -z-10 mx-auto h-[720px] max-w-[1400px] rounded-full bg-[radial-gradient(closest-side,rgba(92,116,255,0.14),transparent)]"></div>
+
+  <div class="mx-auto max-w-[1200px] px-5 text-center md:px-6">
+    <h1 class="text-[36px] leading-[1.25] font-bold tracking-[-0.03em] sm:text-[48px] md:text-[64px]">
+      마케터가 찾는 모든 레퍼런스,<br />
+      <span class="text-brand">{SITE.name}</span> 하나로
+    </h1>
+    <p class="mt-4 text-[17px] text-ink-2 md:mt-6 md:text-[24px]">
+      SNS 광고·콘텐츠 탐색부터 분석, 저장, 기획과 제작까지
+    </p>
+  </div>
+
+  <div class="mx-auto mt-10 max-w-[1120px] px-4 md:mt-16 md:px-6" data-reveal>
+    <AppMockup />
+  </div>
+</section>

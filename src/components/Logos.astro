@@ -1,0 +1,33 @@
+---
+import { SITE } from '../config';
+// TODO: 실제 고객사 로고 이미지로 교체하세요 (사용 허락을 받은 로고만).
+const logos = ['LOGO ONE', 'Brand Two', 'COMPANY', 'logotype', 'STUDIO', 'Maison', 'NORTH', 'acme', 'Lumen', 'FIELD', 'Orbit', 'PARALLEL'];
+const styles = [
+  'font-black tracking-tight',
+  'font-serif italic font-semibold',
+  'font-bold tracking-[0.2em]',
+  'font-light lowercase',
+  'font-extrabold',
+  'font-serif',
+];
+---
+
+<section class="bg-canvas/60 py-14 md:py-20">
+  <p class="text-center text-[15px] text-ink md:text-[17px]">
+    <strong class="font-bold">{SITE.userCount}</strong> 마케터와 브랜드가 함께하고 있어요
+  </p>
+  <div class="marquee marquee-mask mt-8 overflow-hidden md:mt-10" aria-label="고객사 로고">
+    <ul class="marquee-track items-center" style="--marquee-duration:45s">
+      {
+        [...logos, ...logos].map((l, i) => (
+          <li class:list={['px-8 text-[22px] whitespace-nowrap text-[#9aa1ab] md:px-12 md:text-[26px]', styles[i % styles.length]]} aria-hidden={i >= logos.length ? 'true' : undefined}>
+            {l}
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  <p class="mt-8 px-5 text-center text-[12px] text-ink-3/80 md:text-[13px]">
+    표기된 로고는 고객사 및 활용 사례 기준이며, 공식 파트너십 또는 추천을 의미하지 않습니다
+  </p>
+</section>

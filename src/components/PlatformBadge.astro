@@ -1,0 +1,21 @@
+---
+interface Props {
+  platform: string;
+  class?: string;
+}
+const { platform, class: cls = '' } = Astro.props;
+const colors: Record<string, string> = {
+  Instagram: 'linear-gradient(135deg,#feda75,#fa7e1e 30%,#d62976 60%,#962fbf 85%)',
+  'Meta 광고': '#0866ff',
+  Meta: '#0866ff',
+  YouTube: '#ff0033',
+  TikTok: '#111111',
+  Google: 'conic-gradient(#ea4335 0 25%,#fbbc05 0 50%,#34a853 0 75%,#4285f4 0)',
+  전체: '#334fff',
+};
+---
+
+<span class:list={['inline-flex items-center gap-1.5 rounded-md border border-line bg-white px-1.5 py-1 text-[11px] font-medium leading-none text-ink', cls]}>
+  <span class="size-3 rounded-[3px]" style={`background:${colors[platform] ?? '#999'}`}></span>
+  {platform}
+</span>
