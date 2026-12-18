@@ -1,0 +1,19 @@
+---
+import '../styles/global.css';
+import { SITE } from '../config';
+import App from '../app/App';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>레퍼런스 검색 | {SITE.name}</title>
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <App client:only="react" />
+  </body>
+</html>

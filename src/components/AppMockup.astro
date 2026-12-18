@@ -54,7 +54,7 @@ const cols = [DEMO_CARDS.slice(0, 3), DEMO_CARDS.slice(3, 6), DEMO_CARDS.slice(6
       <ul class="space-y-1 p-3">
         {
           menu.map((m) => (
-            <li class:list={['flex items-center gap-2 rounded-lg px-3 py-2.5 text-[13px] font-medium', m.active && 'bg-[#eef0f4]']}>
+            <li class:list={['flex items-center gap-2 rounded-lg px-3 py-2.5 text-[13px] font-medium', 'active' in m && 'bg-[#eef0f4]']}>
               <Icon name={m.icon} class="size-4" strokeWidth={1.75} />
               {m.label}
               {'beta' in m && <span class="ml-auto text-[10px] font-semibold text-brand">실험실</span>}

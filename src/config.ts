@@ -13,7 +13,7 @@ export const SITE = {
     '여러 SNS의 광고와 콘텐츠를 한 번에 검색하고, 브랜드 전략을 분석하고, 보드에 모아 팀과 공유하세요.',
   /** 서비스(앱) 주소. 히어로 목업의 주소창에 표시됩니다. */
   appUrl: 'app.example.com/search',
-  ctaHref: '#start',
+  ctaHref: '/app',
   contactHref: '#contact',
   userCount: '10,000+',
 };
